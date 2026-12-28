@@ -2,6 +2,6 @@
 <kmodule xmlns="http://www.drools.org/xsd/kmodule">
     <kbase name="customerEligibilityKBase" packages="com.qualizeal.southwestapp.rules" default="true">
         <ksession name="customerEligibilityStateless"
-                  type="stateless" default="true"/>
+                  type="stateful" default="true"/>
     </kbase>
 </kmodule>

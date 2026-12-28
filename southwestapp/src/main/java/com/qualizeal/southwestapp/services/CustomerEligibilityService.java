@@ -7,6 +7,9 @@ import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Service
 @Slf4j
 @RequiredArgsConstructor
@@ -17,6 +20,8 @@ public class CustomerEligibilityService {
         log.info("Checking eligibility for customer: {}", customer.getFullName());
         KieSession kieSession = kieContainer
                 .newKieSession("customerEligibilityStateless");
+        List<String> reasons = new ArrayList<>();
+        customer.setReasons(reasons);
         try {
             kieSession.insert(customer);
             int rulesFired = kieSession.fireAllRules();
@@ -26,7 +31,7 @@ public class CustomerEligibilityService {
         } finally {
             kieSession.dispose();
         }
-        return customer.getStatus();
+        return customer.getStatus() + (customer.getReasons() != null && !customer.getReasons().isEmpty() ? " - Reasons: " + customer.getReasons() : "");
     }
 
 }

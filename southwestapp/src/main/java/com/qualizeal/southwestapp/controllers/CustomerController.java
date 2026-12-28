@@ -17,6 +17,7 @@ public class CustomerController {
     private final CustomerEligibilityService customerEligibilityService;
     @PostMapping("/check-eligibility")
     public ResponseEntity<String> checkEligibility(@RequestBody Customer customer) {
+
         String status = customerEligibilityService.checkCustomerEligibility(customer);
         return ResponseEntity.status(HttpStatus.OK).body(status);
     }

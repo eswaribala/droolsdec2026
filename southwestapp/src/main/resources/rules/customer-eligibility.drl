@@ -27,6 +27,7 @@ rule "BR002 - Date of Birth Null Validation"
         $customer : Customer(dateOfBirth==null)
     then
         $customer.setStatus("INELIGIBLE");
+        $customer.getReasons().add("Date of Birth is null");
 
 
 end
@@ -37,6 +38,7 @@ rule "BR003 - Date of Birth After Current Date Validation"
         $customer : Customer(dateOfBirth.isAfter(LocalDate.now()))
     then
         $customer.setStatus("INELIGIBLE");
+        $customer.getReasons().add("Date of Birth is after the current date");
 
 
 end
@@ -47,6 +49,7 @@ rule "BR004 - Age Validation"
         $customer : Customer(age < 18 || age > 90)
     then
         $customer.setStatus("INELIGIBLE");
+        $customer.getReasons().add("Age is not within the valid range");
 
 end
 
@@ -56,5 +59,6 @@ rule "BR005 - Eligible Customer"
         $customer : Customer(age >= 18)
     then
         $customer.setStatus("ELIGIBLE");
+        $customer.getReasons().add("Customer is eligible dob: " + $customer.getDateOfBirth() + ", age: " + $customer.getAge());
 
 end
