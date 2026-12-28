@@ -12,10 +12,45 @@ function void calculateAge(Customer customer) {
 
 rule "BR001 - Age Calculation"
     salience 100
+    no-loop true
     when
-        $customer : Customer(dateOfBirth!=null && dateOfBirth.isBefore(LocalDate.now()))
+        $customer : Customer(dateOfBirth!=null,dateOfBirth.isBefore(LocalDate.now()))
     then
         calculateAge($customer);
         //update the drools fact
         update($customer);
+end
+
+rule "BR002 - Date of Birth Validation"
+    when
+        $customer : Customer(dateOfBirth==null)
+    then
+        $customer.setStatus("INELIGIBLE");
+
+
+end
+
+rule "BR003 - Date of Birth Validation"
+    when
+        $customer : Customer(dateOfBirth.isAfter(LocalDate.now()))
+    then
+        $customer.setStatus("INELIGIBLE");
+
+
+end
+
+rule "BR004 - Age Validation"
+    when
+        $customer : Customer(age < 18)
+    then
+        $customer.setStatus("INELIGIBLE");
+
+end
+
+rule "BR005 - Eligible Customer"
+    when
+        $customer : Customer(age >= 18)
+    then
+        $customer.setStatus("ELIGIBLE");
+
 end
