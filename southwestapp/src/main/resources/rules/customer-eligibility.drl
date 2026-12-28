@@ -1,0 +1,21 @@
+package com.qualizeal.southwestapp.rules;
+//check age >=18
+import com.qualizeal.southwestapp.models.Customer;
+import java.time.LocalDate;
+
+function void calculateAge(Customer customer) {
+    LocalDate today = LocalDate.now();
+    LocalDate birthDate = customer.getDateOfBirth();
+    int age = today.getYear() - birthDate.getYear();
+    customer.setAge(age);
+}
+
+rule "BR001 - Age Calculation"
+    salience 100
+    when
+        $customer : Customer(dateOfBirth!=null && dateOfBirth.isBefore(LocalDate.now()))
+    then
+        calculateAge($customer);
+        //update the drools fact
+        update($customer);
+end

@@ -12,5 +12,7 @@ public class Customer {
     private long mobileNo;
     private FullName fullName;
     private LocalDate dateOfBirth;
+    private int age;
     private boolean kycVerified;
+    private String status;
 }
