@@ -21,7 +21,8 @@ rule "BR001 - Age Calculation"
         update($customer);
 end
 
-rule "BR002 - Date of Birth Validation"
+rule "BR002 - Date of Birth Null Validation"
+    salience 90
     when
         $customer : Customer(dateOfBirth==null)
     then
@@ -30,7 +31,8 @@ rule "BR002 - Date of Birth Validation"
 
 end
 
-rule "BR003 - Date of Birth Validation"
+rule "BR003 - Date of Birth After Current Date Validation"
+    salience 80
     when
         $customer : Customer(dateOfBirth.isAfter(LocalDate.now()))
     then
@@ -40,14 +42,16 @@ rule "BR003 - Date of Birth Validation"
 end
 
 rule "BR004 - Age Validation"
+   salience 70
     when
-        $customer : Customer(age < 18)
+        $customer : Customer(age < 18 || age > 90)
     then
         $customer.setStatus("INELIGIBLE");
 
 end
 
 rule "BR005 - Eligible Customer"
+   salience 60
     when
         $customer : Customer(age >= 18)
     then
