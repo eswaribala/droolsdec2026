@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
+import org.kie.api.runtime.StatelessKieSession;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -16,10 +17,10 @@ import java.util.List;
 public class CustomerEligibilityService {
     private final KieContainer kieContainer;
 
-    public String checkCustomerEligibility(Customer customer) {
+    public String checkCustomerEligibilityStateful(Customer customer) {
         log.info("Checking eligibility for customer: {}", customer.getFullName());
         KieSession kieSession = kieContainer
-                .newKieSession("customerEligibilityStateless");
+                .newKieSession("customerEligibilityStateful");
         List<String> reasons = new ArrayList<>();
         customer.setReasons(reasons);
         try {
@@ -30,6 +31,22 @@ public class CustomerEligibilityService {
             log.error("Error checking customer eligibility", e);
         } finally {
             kieSession.dispose();
+        }
+        return customer.getStatus() + (customer.getReasons() != null && !customer.getReasons().isEmpty() ? " - Reasons: " + customer.getReasons() : "");
+    }
+
+    public String checkCustomerEligibilityStateless(Customer customer) {
+        log.info("Checking eligibility for customer: {}", customer.getFullName());
+        StatelessKieSession kieSession = kieContainer
+                .newStatelessKieSession("customerEligibilityStateless");
+        List<String> reasons = new ArrayList<>();
+        customer.setReasons(reasons);
+        try {
+
+            kieSession.execute(customer);
+
+        }catch (Exception e){
+            log.error("Error checking customer eligibility", e);
         }
         return customer.getStatus() + (customer.getReasons() != null && !customer.getReasons().isEmpty() ? " - Reasons: " + customer.getReasons() : "");
     }
