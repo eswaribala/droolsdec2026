@@ -13,7 +13,7 @@ public class Flight {
     private String flightId;
     private String airlineCode;
     private List<String> flightClasses;
-    private boolean isAvailable;
+    private boolean available;
     private String status;
     private List<String> reasons;
 }
