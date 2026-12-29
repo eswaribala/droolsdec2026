@@ -5,13 +5,15 @@ import com.qualizeal.southwestapp.models.FullName;
 import com.qualizeal.southwestapp.services.CustomerEligibilityService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvFileSource;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.time.LocalDate;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 class SouthwestappApplicationTests {
@@ -39,5 +41,16 @@ class SouthwestappApplicationTests {
         String status = customerEligibilityService.checkCustomerEligibilityStateful(customer);
         assertTrue(status.contains("INELIGIBLE"));
     }
+    @ParameterizedTest
+    @CsvFileSource(resources = "/customers.csv", numLinesToSkip = 1)
+    public void testRejectionReasons(String mobileNo, String firstName, String lastName, String middleName, String dateOfBirth, boolean kycVerified) {
+        customer.setMobileNo(Long.parseLong(mobileNo));
+        customer.setFullName(new FullName(firstName, lastName, middleName));
+        customer.setDateOfBirth(LocalDate.parse(dateOfBirth));
+        customer.setKycVerified(kycVerified);
+        customerEligibilityService.checkCustomerEligibilityStateless(customer);
+        assertFalse(customer.getReasons().isEmpty());
+    }
+
 
 }
