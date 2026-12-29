@@ -53,12 +53,24 @@ rule "BR004 - Age Validation"
 
 end
 
-rule "BR005 - Eligible Customer"
+
+
+rule "BR005 - KYC Validation"
    salience 60
     when
-        $customer : Customer(age >= 18)
+        $customer : Customer(kycVerified== false)
+    then
+        $customer.setStatus("INELIGIBLE");
+        $customer.getReasons().add("KYC is not verified");
+
+end
+
+rule "BR006 - Eligible Customer"
+   salience 60
+    when
+        $customer : Customer(age >= 18, age <= 90, kycVerified== true)
     then
         $customer.setStatus("ELIGIBLE");
         $customer.getReasons().add("Customer is eligible dob: " + $customer.getDateOfBirth() + ", age: " + $customer.getAge());
-
+        $customer.getReasons().add("KYC is verified");
 end
