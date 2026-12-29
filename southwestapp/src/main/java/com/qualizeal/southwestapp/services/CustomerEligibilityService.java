@@ -25,7 +25,7 @@ public class CustomerEligibilityService {
 
     public String checkCustomerEligibilityStateful(Customer customer) {
         log.info("Checking eligibility for customer: {}", customer.getFullName());
-        int length=String.valueOf(customer.getMobileNo()).length();
+        //int length=String.valueOf(customer.getMobileNo()).length();
         KieSession kieSession = kieContainer
                 .newKieSession("customerEligibilityStateful");
         //monitor working memory content before executing rules
