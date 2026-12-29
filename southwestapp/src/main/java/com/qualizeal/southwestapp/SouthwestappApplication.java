@@ -53,22 +53,22 @@ public class SouthwestappApplication implements CommandLineRunner {
     public static List<Schedule> generateSchedules() {
         List<Schedule> schedules = new ArrayList<>();
         //scheduleid,routeid,flightid,availableSeats
-        schedules.add(new Schedule("S01", "R01", "F01", 100));
-        schedules.add(new Schedule("S02", "R02", "F02", 120));
-        schedules.add(new Schedule("S03", "R03", "F03", 150));
-        schedules.add(new Schedule("S04", "R04", "F04", 130));
-        schedules.add(new Schedule("S05", "R05", "F05", 110));
+        schedules.add(new Schedule("S01", "R01", "F01", 100,null,null));
+        schedules.add(new Schedule("S02", "R02", "F02", 120,null,null));
+        schedules.add(new Schedule("S03", "R03", "F03", 150,null,null));
+        schedules.add(new Schedule("S04", "R04", "F04", 130,null,null));
+        schedules.add(new Schedule("S05", "R05", "F05", 110,null,null));
         return schedules;
     }
 
     public static List<FlightCost> generateFlightCosts() {
         List<FlightCost> flightCosts = new ArrayList<>();
         //scheduleid,baseFare
-        flightCosts.add(new FlightCost("S01", 5000));
-        flightCosts.add(new FlightCost("S02", 6000));
-        flightCosts.add(new FlightCost("S03", 7000));
-        flightCosts.add(new FlightCost("S04", 5500));
-        flightCosts.add(new FlightCost("S05", 6500));
+        flightCosts.add(new FlightCost("S01", 5000,null,null));
+        flightCosts.add(new FlightCost("S02", 6000,null,null));
+        flightCosts.add(new FlightCost("S03", 7000,null,null));
+        flightCosts.add(new FlightCost("S04", 5500,null,null));
+        flightCosts.add(new FlightCost("S05", 6500,null,null));
         return flightCosts;
 
     }

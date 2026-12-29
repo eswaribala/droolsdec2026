@@ -1,0 +1,31 @@
+package com.qualizeal.southwestapp.rules;
+import com.qualizeal.southwestapp.models.Schedule;
+import com.qualizeal.southwestapp.models.Route;
+
+rule "BRS001 - Schedule Missing Validation"
+    when
+        $schedule : Schedule(scheduleId == null || scheduleId.isEmpty() || flightId == null || flightId.isEmpty())
+    then
+        $schedule.setStatus("Schedule ID is missing");
+        $schedule.getReasons().add("Schedule ID is null or empty");
+
+end
+rule "BRS002 - Route Available Validation"
+    when
+        $r: Route($rid : routeId)
+        $schedule : Schedule()
+        exists Schedule(routeId != null && routeId == $rid)
+    then
+        $schedule.setStatus("Route ID is available");
+        $schedule.getReasons().add("Route ID available for the schedule " + $schedule.getScheduleId());
+end
+
+rule "BRS003 - Route Missing Validation"
+    when
+        $r: Route($rid : routeId)
+        $schedule : Schedule()
+        exists Schedule(routeId == null && routeId != $rid)
+    then
+        $schedule.setStatus("Route ID is missing");
+        $schedule.getReasons().add("Route ID is missing for the schedule " + $schedule.getScheduleId());
+end
