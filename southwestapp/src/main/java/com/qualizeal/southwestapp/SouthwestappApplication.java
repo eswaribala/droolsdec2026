@@ -4,6 +4,8 @@ import com.qualizeal.southwestapp.models.Flight;
 import com.qualizeal.southwestapp.models.FlightCost;
 import com.qualizeal.southwestapp.models.Route;
 import com.qualizeal.southwestapp.models.Schedule;
+import com.qualizeal.southwestapp.services.TicketBookingService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -12,15 +14,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 @SpringBootApplication
+@RequiredArgsConstructor
 public class SouthwestappApplication implements CommandLineRunner {
 
     public static void main(String[] args) {
         SpringApplication.run(SouthwestappApplication.class, args);
     }
 
+    private final TicketBookingService ticketBookingService;
     @Override
     public void run(String... args) throws Exception {
         // Code to run on application startup
+        ticketBookingService.evaluateFacts(generateRoutes(), generateFlights(), generateSchedules(), generateFlightCosts());
+
     }
 
     public static List<Route> generateRoutes() {
@@ -64,6 +70,6 @@ public class SouthwestappApplication implements CommandLineRunner {
         flightCosts.add(new FlightCost("S04", 5500));
         flightCosts.add(new FlightCost("S05", 6500));
         return flightCosts;
-       
+
     }
 }
