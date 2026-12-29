@@ -7,20 +7,11 @@
                   type="stateless" default="true"/>
     </kbase>
 
-    <kbase name="flightValidationKBase" packages="com.qualizeal.southwestapp.rules" default="true">
-        <ksession name="flightValidationStateful"
+    <kbase name="commonKBase" packages="com.qualizeal.southwestapp.rules" default="true">
+        <ksession name="commonValidationStateful"
                   type="stateful" default="true"/>
 
     </kbase>
 
-    <kbase name="scheduleValidationKBase" packages="com.qualizeal.southwestapp.rules" default="true">
-        <ksession name="scheduleValidationStateful"
-                  type="stateful" default="true"/>
 
-    </kbase>
-    <kbase name="routeValidationKBase" packages="com.qualizeal.southwestapp.rules" default="true">
-        <ksession name="routeValidationStateful"
-                  type="stateful" default="true"/>
-
-    </kbase>
 </kmodule>

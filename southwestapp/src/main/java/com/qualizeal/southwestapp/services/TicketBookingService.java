@@ -1,16 +1,10 @@
 package com.qualizeal.southwestapp.services;
 
-import com.qualizeal.southwestapp.models.Flight;
-import com.qualizeal.southwestapp.models.Route;
-import com.qualizeal.southwestapp.models.Schedule;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Service
 @Slf4j
@@ -20,42 +14,33 @@ public class TicketBookingService {
     private final KieContainer kieContainer;
 
     public void evaluateFacts(Object... facts) {
-        List<Flight> flights = null;
-        List<Route> routes = null;
-        List<Schedule> schedules = null;
 
+        KieSession kieSession =
+                kieContainer.newKieSession(
+                        "commonValidationStateful");
 
-        for(Object fact : facts) {
-            log.info("Inserting fact: {}", fact);
-            //need flight list
-            if(fact instanceof Flight) {
-                if(flights == null) {
-                    flights = new ArrayList<>();
+        try {
+
+            for (Object fact : facts) {
+
+                if (fact != null) {
+                    log.info("Inserting fact: {}", fact);
+                    kieSession.insert(fact);
                 }
-                flights.add((Flight) fact);
-            } else if(fact instanceof Route) {
-                if(routes == null) {
-                    routes = new ArrayList<>();
-                }
-                routes.add((Route) fact);
-            } else if(fact instanceof Schedule) {
-                if(schedules == null) {
-                    schedules = new ArrayList<>();
-                }
-                schedules.add((Schedule) fact);
             }
+
+            log.info("Total facts: {}",
+                    kieSession.getFactCount());
+
+            int rulesFired = kieSession.fireAllRules();
+
+            log.info("Total rules fired: {}", rulesFired);
+
+            kieSession.getObjects().forEach(fact ->
+                    log.info("Evaluated fact: {}", fact));
+
+        } finally {
+            kieSession.dispose();
         }
-        KieSession kieSession = kieContainer.newKieSession("flightValidationStateful");
-        int factCount=0;
-        // Insert the facts into the KieSession
-        if(flights != null) {
-             flights.forEach(kieSession::insert);
-           factCount = kieSession.fireAllRules();
-        }
-
-
-
     }
-
-
 }
