@@ -1,0 +1,11 @@
+MobileNo,FirstName,LastName,MiddleName,DOB,KYC
+9956789034,Parameswari,Bala,,02-12-1970,TRUE
+9956789035,Parameswari,Bala,,12-12-1970,FALSE
+9956789036,Parameswari,Bala,,22-12-1970,TRUE
+9956789037,Parameswari,Bala,,01-01-1971,FALSE
+9956789038,Parameswari,Bala,,11-01-1971,TRUE
+9956789039,Parameswari,Bala,,21-01-1971,FALSE
+9956789040,Parameswari,Bala,,31-01-1971,FALSE
+9956789041,Parameswari,Bala,,10-02-1971,TRUE
+9956789042,Parameswari,Bala,,20-02-1971,FALSE
+9956789043,Parameswari,Bala,,02-03-1971,TRUE

@@ -33,7 +33,11 @@ class SouthwestappApplicationTests {
         String status = customerEligibilityService.checkCustomerEligibilityStateful(customer);
         assertTrue(status.contains("ELIGIBLE"));
     }
-
-
+   @Test
+   public void testIneligibleCustomer() {
+        customer.setKycVerified(false);
+        String status = customerEligibilityService.checkCustomerEligibilityStateful(customer);
+        assertTrue(status.contains("INELIGIBLE"));
+    }
 
 }
