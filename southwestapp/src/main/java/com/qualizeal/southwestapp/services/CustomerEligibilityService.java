@@ -7,6 +7,8 @@ import org.drools.core.event.DebugRuleRuntimeEventListener;
 import org.drools.core.event.DefaultAgendaEventListener;
 import org.drools.core.event.DefaultRuleRuntimeEventListener;
 import org.kie.api.event.rule.AfterMatchFiredEvent;
+import org.kie.api.event.rule.ObjectDeletedEvent;
+import org.kie.api.event.rule.ObjectUpdatedEvent;
 import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
 import org.kie.api.runtime.StatelessKieSession;
@@ -25,6 +27,29 @@ public class CustomerEligibilityService {
         log.info("Checking eligibility for customer: {}", customer.getFullName());
         KieSession kieSession = kieContainer
                 .newKieSession("customerEligibilityStateful");
+        //monitor working memory content before executing rules
+        kieSession.addEventListener(new DefaultRuleRuntimeEventListener() {
+            @Override
+            public void objectInserted(org.kie.api.event.rule.ObjectInsertedEvent event) {
+                log.info("Object inserted: {}", event.getObject());
+            }
+            @Override
+            public void objectDeleted(ObjectDeletedEvent event) {
+                log.info("Object deleted: {}", event.getOldObject());
+            }
+            @Override
+            public void objectUpdated(ObjectUpdatedEvent event) {
+                log.info("Object updated: {}", event.getObject());
+            }
+        });
+        //monitor rules fired
+        kieSession.addEventListener(new DefaultAgendaEventListener() {
+            @Override
+            public void afterMatchFired(AfterMatchFiredEvent event) {
+                log.info("Rule fired: {}", event.getMatch().getRule().getName());
+            }
+        });
+
         List<String> reasons = new ArrayList<>();
         customer.setReasons(reasons);
         try {
@@ -45,6 +70,22 @@ public class CustomerEligibilityService {
                 .newStatelessKieSession("customerEligibilityStateless");
 
         //show working memory content before executing rules
+        kieSession.addEventListener(new DefaultRuleRuntimeEventListener() {
+            @Override
+            public void objectInserted(org.kie.api.event.rule.ObjectInsertedEvent event) {
+                log.info("Object inserted: {}", event.getObject());
+            }
+
+            @Override
+            public void objectDeleted(ObjectDeletedEvent event) {
+                log.info("Object deleted: {}", event.getOldObject());
+            }
+
+            @Override
+            public void objectUpdated(ObjectUpdatedEvent event) {
+                log.info("Object updated: {}", event.getObject());
+            }
+        });
         kieSession.addEventListener(new DefaultAgendaEventListener() {
             @Override
             public void afterMatchFired(AfterMatchFiredEvent event) {
