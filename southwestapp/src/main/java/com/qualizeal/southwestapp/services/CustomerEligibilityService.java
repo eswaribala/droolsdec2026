@@ -3,6 +3,10 @@ package com.qualizeal.southwestapp.services;
 import com.qualizeal.southwestapp.models.Customer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.drools.core.event.DebugRuleRuntimeEventListener;
+import org.drools.core.event.DefaultAgendaEventListener;
+import org.drools.core.event.DefaultRuleRuntimeEventListener;
+import org.kie.api.event.rule.AfterMatchFiredEvent;
 import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
 import org.kie.api.runtime.StatelessKieSession;
@@ -39,6 +43,15 @@ public class CustomerEligibilityService {
         log.info("Checking eligibility for customer: {}", customer.getFullName());
         StatelessKieSession kieSession = kieContainer
                 .newStatelessKieSession("customerEligibilityStateless");
+
+        //show working memory content before executing rules
+        kieSession.addEventListener(new DefaultAgendaEventListener() {
+            @Override
+            public void afterMatchFired(AfterMatchFiredEvent event) {
+                log.info("Rule fired: {}", event.getMatch().getRule().getName());
+            }
+        });
+
         List<String> reasons = new ArrayList<>();
         customer.setReasons(reasons);
         try {
