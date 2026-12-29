@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.util.List;
-
+import java.util.ArrayList;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -19,6 +19,10 @@ public class Customer {
     private LocalDate dateOfBirth;
     private int age;
     private boolean kycVerified;
-    private String status;
-    private List<String> reasons;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
+    private String status= "PENDING";
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
+    private List<String> reasons= new ArrayList<>();
 }
