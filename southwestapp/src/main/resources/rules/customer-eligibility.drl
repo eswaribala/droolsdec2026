@@ -20,7 +20,7 @@ rule "BR001 - Age Calculation"
         //update the drools fact
         update($customer);
 end
-
+/**
 rule "BR002 - Date of Birth Null Validation"
     salience 90
     when
@@ -74,3 +74,4 @@ rule "BR006 - Eligible Customer"
         $customer.getReasons().add("Customer is eligible dob: " + $customer.getDateOfBirth() + ", age: " + $customer.getAge());
         $customer.getReasons().add("KYC is verified");
 end
+**/
