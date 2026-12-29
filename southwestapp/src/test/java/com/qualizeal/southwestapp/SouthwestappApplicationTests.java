@@ -3,6 +3,7 @@ package com.qualizeal.southwestapp;
 import com.qualizeal.southwestapp.models.Customer;
 import com.qualizeal.southwestapp.models.FullName;
 import com.qualizeal.southwestapp.services.CustomerEligibilityService;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -16,6 +17,7 @@ import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
+@Slf4j
 class SouthwestappApplicationTests {
     @Autowired
     private CustomerEligibilityService customerEligibilityService;
@@ -48,9 +50,17 @@ class SouthwestappApplicationTests {
         customer.setFullName(new FullName(firstName, lastName, middleName));
         customer.setDateOfBirth(LocalDate.parse(dateOfBirth));
         customer.setKycVerified(kycVerified);
+
         customerEligibilityService.checkCustomerEligibilityStateless(customer);
+        log.info("Customer: {}, Status: {}, Reasons: {}", customer.getFullName(), customer.getStatus(), customer.getReasons());
         assertFalse(customer.getReasons().isEmpty());
     }
 
+    @Test
+    public void TestAgeBoundaryLessThan18() {
+        customer.setDateOfBirth(LocalDate.now().minusYears(17));
+        String status = customerEligibilityService.checkCustomerEligibilityStateful(customer);
+        assertTrue(status.contains("INELIGIBLE"));
+    }
 
 }
