@@ -12,9 +12,8 @@ rule "BRS001 - Schedule Missing Validation"
 end
 rule "BRS002 - Route Available Validation"
     when
-        $r: Route($rid : routeId)
-        $schedule : Schedule()
-        exists Schedule(routeId != null && routeId == $rid)
+        $schedule:Schedule(routeId != null && routeId == $rid)
+        exists Route( $rid:routeId)
     then
         $schedule.setStatus("Route ID is available");
         $schedule.getReasons().add("Route ID available for the schedule " + $schedule.getScheduleId());
@@ -22,9 +21,8 @@ end
 
 rule "BRS003 - Route Missing Validation"
     when
-        $r: Route($rid : routeId)
-        $schedule : Schedule()
-        exists Schedule(routeId == null && routeId != $rid)
+       $schedule: Schedule(routeId == null && routeId != $rid)
+       $r: Route($rid : routeId)
     then
         $schedule.setStatus("Route ID is missing");
         $schedule.getReasons().add("Route ID is missing for the schedule " + $schedule.getScheduleId());
