@@ -12,6 +12,7 @@ import java.util.List;
 public class Flight {
     private String flightId;
     private String airlineCode;
+    private List<String> flightClasses;
     private boolean isAvailable;
     private String status;
     private List<String> reasons;
