@@ -1,0 +1,37 @@
+package com.qualizeal.southwestapp.rules;
+import com.qualizeal.southwestapp.models.Route;
+
+rule "BRR001 - Source Route Missing Validation"
+    when
+        $route : Route(origin == null || origin.isEmpty())
+    then
+        $route.setStatus("Origin route is missing");
+        $route.getReasons().add("Source route is null or empty");
+
+end
+rule "BRR002 - Destination Route Missing Validation"
+    when
+        $route : Route(destination == null || destination.isEmpty())
+    then
+        $route.setStatus("Destination route is missing");
+        $route.getReasons().add("Destination route is null or empty");
+
+end
+
+rule "BRR003 - Destination below 1000 kms"
+    when
+        $route : Route(distance < 1000)
+    then
+        $route.setStatus("Destination route is below 1000 kms");
+        $route.getReasons().add("Destination route distance is less than 1000 kms");
+
+end
+
+rule "BRR003 - Destination above 1000 kms"
+    when
+        $route : Route(distance > 1000)
+    then
+        $route.setStatus("Destination route is above 1000 kms");
+        $route.getReasons().add("Destination route distance is greater than 1000 kms");
+
+end

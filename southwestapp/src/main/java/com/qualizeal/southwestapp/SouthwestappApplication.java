@@ -31,11 +31,11 @@ public class SouthwestappApplication implements CommandLineRunner {
 
     public static List<Route> generateRoutes() {
         List<Route> routes = new ArrayList<>();
-        routes.add(new Route("R01", "Chennai", "Hyderabad"));
-        routes.add(new Route("R02", "Bangalore", "Chennai"));
-        routes.add(new Route("R03", "Hyderabad", "Delhi"));
-        routes.add(new Route("R04", "Hyderabad", "Chennai"));
-        routes.add(new Route("R05", "Delhi", "Bangalore"));
+        routes.add(new Route("R01", "Chennai", "Hyderabad",500,null,null));
+        routes.add(new Route("R02", "Bangalore", "Chennai",450,null,null));
+        routes.add(new Route("R03", "Hyderabad", "Delhi",600,null,null));
+        routes.add(new Route("R04", "Hyderabad", "Chennai",500,null,null));
+        routes.add(new Route("R05", "Delhi", "Bangalore",600,null,null));
         return routes;
     }
 
