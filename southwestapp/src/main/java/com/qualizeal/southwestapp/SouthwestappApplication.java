@@ -42,11 +42,11 @@ public class SouthwestappApplication implements CommandLineRunner {
     public static  List<Flight> generateFlights() {
         List<Flight> flights = new ArrayList<>();
         //flightid,airlinecode
-        flights.add(new Flight("F01", "INDIGO"));
-        flights.add(new Flight("F02", "AIR INDIA"));
-        flights.add(new Flight("F03", "SPICEJET"));
-        flights.add(new Flight("F04", "GO AIR"));
-        flights.add(new Flight("F05", "VISTARA"));
+        flights.add(new Flight("F01", "INDIGO",true,null,null));
+        flights.add(new Flight("F02", "AIR INDIA",true,null,null));
+        flights.add(new Flight("F03", "SPICEJET",true,null,null));
+        flights.add(new Flight("F04", "GO AIR",true,null,null));
+        flights.add(new Flight("F05", "VISTARA",true,null,null));
         return flights;
     }
 
@@ -72,4 +72,6 @@ public class SouthwestappApplication implements CommandLineRunner {
         return flightCosts;
 
     }
+
+
 }
