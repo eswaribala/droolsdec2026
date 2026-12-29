@@ -15,10 +15,16 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class CustomerController {
     private final CustomerEligibilityService customerEligibilityService;
-    @PostMapping("/check-eligibility")
+    @PostMapping("/check-eligibility-stateful")
     public ResponseEntity<String> checkEligibility(@RequestBody Customer customer) {
 
-        String status = customerEligibilityService.checkCustomerEligibility(customer);
+        String status = customerEligibilityService.checkCustomerEligibilityStateful(customer);
+        return ResponseEntity.status(HttpStatus.OK).body(status);
+    }
+    @PostMapping("/check-eligibility-stateless")
+    public ResponseEntity<String> checkEligibilityStateless(@RequestBody Customer customer) {
+
+        String status = customerEligibilityService.checkCustomerEligibilityStateless(customer);
         return ResponseEntity.status(HttpStatus.OK).body(status);
     }
 }
