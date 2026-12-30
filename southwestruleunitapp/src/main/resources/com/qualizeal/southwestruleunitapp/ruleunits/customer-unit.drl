@@ -34,5 +34,6 @@ rule "BR002 -Customer Age Above 18 and Less than 90"
        modify ($customer) {
             setStatus("ELIGIBLE")
         }
+        getLogger().info("Customer with ID {} is eligible as age is between 18 and 90.", $customer.getCustomerId());
 
 end
