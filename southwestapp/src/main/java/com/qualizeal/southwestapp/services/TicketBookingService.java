@@ -1,5 +1,7 @@
 package com.qualizeal.southwestapp.services;
 
+import com.qualizeal.southwestapp.models.Flight;
+import com.qualizeal.southwestapp.models.FlightCost;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.kie.api.runtime.KieContainer;
@@ -78,6 +80,49 @@ public class TicketBookingService {
             kieSession.getObjects().forEach(
                     fact -> log.info(
                             "Evaluated booking fact: {}", fact)
+            );
+
+        } finally {
+            kieSession.dispose();
+        }
+    }
+
+    public void evaluatePromotion(FlightCost flightCost) {
+
+        KieSession kieSession =
+                kieContainer.newKieSession(
+                        "commonValidationStateful");
+
+        try {
+            List<String> trace = new ArrayList<>();
+
+            kieSession.setGlobal("trace", trace);
+
+            kieSession.insert(flightCost);
+
+            // Reverse order - LIFO
+            kieSession.getAgenda()
+                    .getAgendaGroup("promos")
+                    .setFocus();
+
+
+
+            int fired = kieSession.fireAllRules();
+
+            log.info("Promotion rules fired: {}", fired);
+            log.info("Evaluated promotion fact: {}", flightCost);
+            log.info("Final fare after promotion: {}", flightCost.getFinalFare());
+            log.info("Discount percentage applied: {}", flightCost.getDiscountPercentage());
+
+
+            trace.forEach(
+                    message -> log.info("{}", message)
+            );
+
+
+            kieSession.getObjects().forEach(
+                    fact -> log.info(
+                            "Evaluated promotion fact: {}", fact)
             );
 
         } finally {

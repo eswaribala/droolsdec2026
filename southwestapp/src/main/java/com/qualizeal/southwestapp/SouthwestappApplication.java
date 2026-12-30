@@ -31,6 +31,10 @@ public class SouthwestappApplication implements CommandLineRunner {
         ticketBookingService.evaluateFacts(facts);
         facts.addAll(generateBookings());
         ticketBookingService.evaluateBooking(facts);
+        List<FlightCost> costs = generateFlightCosts();
+        costs.forEach(
+                ticketBookingService::evaluatePromotion
+        );
 
     }
 
