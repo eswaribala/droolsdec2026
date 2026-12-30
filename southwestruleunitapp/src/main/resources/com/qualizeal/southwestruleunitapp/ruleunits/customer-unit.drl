@@ -1,9 +1,10 @@
 package com.qualizeal.southwestruleunitapp.ruleunits;
-unit CustomerRuleUnit
-import function com.qualizeal.southwestruleunitapp.utility.AgeCalculator.ageCalculator;
+
+unit CustomerRuleUnit;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import java.time.LocalDate
+import java.time.LocalDate;
 import com.qualizeal.southwestruleunitapp.utility.AgeCalculator;
 
 function Logger getLogger() {
@@ -12,28 +13,43 @@ function Logger getLogger() {
 
 function boolean checkAge(LocalDate dob) {
     int age = AgeCalculator.ageCalculator(dob);
-    if (age < 18) {
-        return false;
-    } else return age<=90;
+    return age >= 18 && age <= 90;
 }
 
-rule "BR001 -Customer Age Less than 18"
+rule "BR001 - Customer Age Outside Eligible Range"
+    no-loop true
     when
-        $customer : /customers[dob!=null, checkAge(dob) == false,status!="ELIGIBLE"]
+        $customer : /customers[
+            dob != null,
+            checkAge(dob) == false,
+            status != "INELIGIBLE"
+        ]
     then
-       modify ($customer) {
+        modify($customer) {
             setStatus("INELIGIBLE")
         }
-        getLogger().info("Customer with ID {} is ineligible due to age being less than 18.", $customer.getCustomerId());
 
+        getLogger().info(
+            "Customer with ID {} is ineligible.",
+            $customer.getCustomerId()
+        );
 end
-rule "BR002 -Customer Age Above 18 and Less than 90"
+
+rule "BR002 - Customer Age Between 18 and 90"
+    no-loop true
     when
-        $customer : /customers[dob!=null, checkAge(dob) == true,status!="INELIGIBLE"]
+        $customer : /customers[
+            dob != null,
+            checkAge(dob) == true,
+            status != "ELIGIBLE"
+        ]
     then
-       modify ($customer) {
+        modify($customer) {
             setStatus("ELIGIBLE")
         }
-        getLogger().info("Customer with ID {} is eligible as age is between 18 and 90.", $customer.getCustomerId());
 
+        getLogger().info(
+            "Customer with ID {} is eligible as age is between 18 and 90.",
+            $customer.getCustomerId()
+        );
 end
