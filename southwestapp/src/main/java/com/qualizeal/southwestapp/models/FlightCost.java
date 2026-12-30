@@ -16,4 +16,7 @@ public class FlightCost {
     private long baseFare;
     private String status;
     private List<String> reasons = new ArrayList<>();
+    private double discountPercentage;
+    private double finalFare;
+    private double gstAmount;
 }

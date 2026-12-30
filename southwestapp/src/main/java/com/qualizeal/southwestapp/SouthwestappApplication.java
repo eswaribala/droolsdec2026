@@ -1,9 +1,6 @@
 package com.qualizeal.southwestapp;
 
-import com.qualizeal.southwestapp.models.Flight;
-import com.qualizeal.southwestapp.models.FlightCost;
-import com.qualizeal.southwestapp.models.Route;
-import com.qualizeal.southwestapp.models.Schedule;
+import com.qualizeal.southwestapp.models.*;
 import com.qualizeal.southwestapp.services.TicketBookingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
@@ -30,7 +27,10 @@ public class SouthwestappApplication implements CommandLineRunner {
         facts.addAll(generateFlights());
         facts.addAll(generateSchedules());
         facts.addAll(generateFlightCosts());
+
         ticketBookingService.evaluateFacts(facts);
+        facts.addAll(generateBookings());
+        ticketBookingService.evaluateBooking(facts);
 
     }
 
@@ -85,13 +85,47 @@ public class SouthwestappApplication implements CommandLineRunner {
     public static List<FlightCost> generateFlightCosts() {
         List<FlightCost> flightCosts = new ArrayList<>();
         //scheduleid,baseFare
-        flightCosts.add(new FlightCost("S01", 5000,null,new ArrayList<>()));
-        flightCosts.add(new FlightCost("S02", 6000,null,new ArrayList<>()));
-        flightCosts.add(new FlightCost("S03", 7000,null,new ArrayList<>()));
-        flightCosts.add(new FlightCost("S04", 5500,null,new ArrayList<>()));
-        flightCosts.add(new FlightCost("S05", 6500,null,new ArrayList<>()));
+        flightCosts.add(new FlightCost(
+                "S01", 5000L, "NEW",
+                new ArrayList<>(), 0, 5000, 0));
+
+        flightCosts.add(new FlightCost(
+                "S02", 6000L, "NEW",
+                new ArrayList<>(), 0, 6000, 0));
+
+        flightCosts.add(new FlightCost(
+                "S03", 7000L, "NEW",
+                new ArrayList<>(), 0, 7000, 0));
+
+        flightCosts.add(new FlightCost(
+                "S04", 5500L, "NEW",
+                new ArrayList<>(), 0, 5500, 0));
+
+        flightCosts.add(new FlightCost(
+                "S05", 6500L, "NEW",
+                new ArrayList<>(), 0, 6500, 0));
         return flightCosts;
 
+    }
+    public static List<Booking> generateBookings() {
+
+        List<Booking> bookings = new ArrayList<>();
+
+        bookings.add(
+                new Booking(
+                        "B01", "C01", "S01",
+                        2, 0, "NEW"
+                )
+        );
+
+        bookings.add(
+                new Booking(
+                        "B02", "C02", "S02",
+                        3, 0, "NEW"
+                )
+        );
+
+        return bookings;
     }
 
 

@@ -1,0 +1,65 @@
+package com.qualizeal.southwestapp.rules;
+import com.qualizeal.southwestapp.models.*;
+import com.qualizeal.southwestapp.models.Booking;
+import com.qualizeal.southwestapp.models.FlightCost;
+
+global java.util.List trace;
+
+rule "Validate group"
+agenda-group "validation"
+when
+    $b : Booking(
+        status == "NEW",
+        numberOfSeats > 0
+    )
+then
+    modify($b) {
+        setStatus("VALIDATED")
+    }
+
+    trace.add("AGENDA: validated");
+
+    System.out.println("Booking validated: "
+        + $b.getBookingId());
+end
+
+rule "Pricing group"
+agenda-group "pricing"
+when
+    $b : Booking(
+        status == "VALIDATED",
+        $sid : scheduleId,
+        $seats : numberOfSeats
+    )
+
+    $cost : FlightCost(
+        scheduleId == $sid,
+        $fare : baseFare
+    )
+then
+    double total = $fare * $seats;
+
+    modify($b) {
+        setTotalFare(total),
+        setStatus("PRICED")
+    }
+
+    trace.add("AGENDA: priced");
+
+    System.out.println("Total fare: "
+        + $b.getTotalFare());
+end
+rule "Confirmation group"
+agenda-group "confirmation"
+when
+    $b : Booking(status == "PRICED")
+then
+    modify($b) {
+        setStatus("CONFIRMED")
+    }
+
+    trace.add("AGENDA: confirmed");
+
+    System.out.println("Booking confirmed: "
+        + $b.getBookingId());
+end
