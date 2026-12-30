@@ -24,6 +24,7 @@ rule "BR001 -Customer Age Less than 18"
        modify ($customer) {
             setStatus("INELIGIBLE")
         }
+        getLogger().info("Customer with ID {} is ineligible due to age being less than 18.", $customer.getCustomerId());
 
 end
 rule "BR002 -Customer Age Above 18 and Less than 90"
