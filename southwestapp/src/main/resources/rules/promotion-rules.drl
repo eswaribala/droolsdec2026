@@ -1,0 +1,68 @@
+package com.qualizeal.southwestapp.rules;
+
+import com.qualizeal.southwestapp.models.FlightCost;
+
+rule "BRP001 - Premium Promotion"
+    agenda-group "promos"
+    activation-group "one-promotion"
+    salience 50
+    no-loop true
+when
+    $cost : FlightCost(
+        baseFare >= 6000,
+        discountPercentage == 0
+    )
+then
+    modify($cost) {
+        setDiscountPercentage(20),
+        setFinalFare($cost.getBaseFare() * 0.80)
+    }
+
+    $cost.getReasons().add("Premium Promotion");
+
+    System.out.println("Premium Promotion Applied");
+end
+
+
+rule "BRP002 - Standard Promotion"
+    agenda-group "promos"
+    activation-group "one-promotion"
+    salience 30
+    no-loop true
+when
+    $cost : FlightCost(
+        baseFare >= 5000,
+        discountPercentage == 0
+    )
+then
+    modify($cost) {
+        setDiscountPercentage(10),
+        setFinalFare($cost.getBaseFare() * 0.90)
+    }
+
+    $cost.getReasons().add("Standard Promotion");
+
+    System.out.println("Standard Promotion Applied");
+end
+
+
+rule "BRP003 - Default Promotion"
+    agenda-group "promos"
+    activation-group "one-promotion"
+    salience 10
+    no-loop true
+when
+    $cost : FlightCost(
+        baseFare > 0,
+        discountPercentage == 0
+    )
+then
+    modify($cost) {
+        setDiscountPercentage(5),
+        setFinalFare($cost.getBaseFare() * 0.95)
+    }
+
+    $cost.getReasons().add("Default Promotion");
+
+    System.out.println("Default Promotion Applied");
+end
