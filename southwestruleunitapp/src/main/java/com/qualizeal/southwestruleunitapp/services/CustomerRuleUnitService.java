@@ -12,7 +12,7 @@ import java.util.List;
 public class CustomerRuleUnitService {
 
     private final CustomerService customerService;
-
+/*
     public int evaluateCustomers() {
         List<Customer> customers = customerService.getAllCustomers();
         CustomerRuleUnit unit = new CustomerRuleUnit();
@@ -26,4 +26,6 @@ public class CustomerRuleUnitService {
             return fired;
         }
     }
+
+ */
 }
