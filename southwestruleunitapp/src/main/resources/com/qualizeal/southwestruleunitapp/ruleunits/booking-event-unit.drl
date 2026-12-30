@@ -1,0 +1,57 @@
+package com.qualizeal.southwestruleunitapp.ruleunits;
+
+unit BookingEventRuleUnit;
+
+import org.slf4j.LoggerFactory
+import org.slf4j.Logger
+function Logger getLogger() {
+    return LoggerFactory.getLogger("BookingEventRuleUnit");
+}
+rule "BE001 - Group Booking Event"
+    no-loop true
+    when
+        $bookingEvent : /bookingEvents[
+            seats > 5
+        ]
+    then
+        getLogger().info(
+            "Booking Event with ID {} is a group booking event.",
+            $bookingEvent.getBookingId()
+        );
+end
+rule "BE002 - High Value Booking Event"
+    no-loop true
+    when
+        $bookingEvent : /bookingEvents[
+            bookingAmount > 50000
+        ]
+    then
+        getLogger().info(
+            "Booking Event with ID {} is a high value booking event.",
+            $bookingEvent.getBookingId()
+        );
+end
+rule "BE003 - Business Class Booking Event"
+    no-loop true
+    when
+        $bookingEvent : /bookingEvents[
+            flightClass == "BUSINESS"
+        ]
+    then
+        getLogger().info(
+            "Booking Event with ID {} is a business class booking event.",
+            $bookingEvent.getBookingId()
+        );
+end
+rule "BE004 - Invalid Booking Event"
+    no-loop true
+    when
+        $bookingEvent : /bookingEvents[
+            seats <= 0
+        ]
+    then
+        getLogger().info(
+            "Booking Event with ID {} is an invalid booking event.",
+            $bookingEvent.getBookingEventId()
+        );
+end
