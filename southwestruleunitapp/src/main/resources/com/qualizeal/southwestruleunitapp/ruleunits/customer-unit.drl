@@ -1,7 +1,5 @@
 package com.qualizeal.southwestruleunitapp.ruleunits;
 unit CustomerRuleUnit
-
-
 import function com.qualizeal.southwestruleunitapp.utility.AgeCalculator.ageCalculator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
