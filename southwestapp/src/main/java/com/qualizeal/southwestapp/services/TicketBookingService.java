@@ -6,6 +6,8 @@ import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+
 @Service
 @Slf4j
 @RequiredArgsConstructor
@@ -13,31 +15,25 @@ public class TicketBookingService {
 
     private final KieContainer kieContainer;
 
-    public void evaluateFacts(Object... facts) {
+    public void evaluateFacts(Collection<?> facts) {
 
         KieSession kieSession =
                 kieContainer.newKieSession(
                         "commonValidationStateful");
 
         try {
-
-            for (Object fact : facts) {
-
-                if (fact != null) {
-                    log.info("Inserting fact: {}", fact);
-                    kieSession.insert(fact);
-                }
-            }
+            facts.forEach(kieSession::insert);
 
             log.info("Total facts: {}",
                     kieSession.getFactCount());
 
-            int rulesFired = kieSession.fireAllRules();
+            int fired = kieSession.fireAllRules();
 
-            log.info("Total rules fired: {}", rulesFired);
+            log.info("Total rules fired: {}", fired);
 
-            kieSession.getObjects().forEach(fact ->
-                    log.info("Evaluated fact: {}", fact));
+            kieSession.getObjects().forEach(
+                    fact -> log.info("Evaluated fact: {}", fact)
+            );
 
         } finally {
             kieSession.dispose();

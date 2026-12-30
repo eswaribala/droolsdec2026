@@ -1,0 +1,158 @@
+package com.qualizeal.southwestapp.rules;
+
+import com.qualizeal.southwestapp.models.Flight;
+import com.qualizeal.southwestapp.models.Schedule;
+import com.qualizeal.southwestapp.models.Route;
+import com.qualizeal.southwestapp.models.FlightCost;
+import java.util.ArrayList;
+rule "BRA001 - Collect Available Schedules"
+when
+    $schedules : ArrayList(size > 0)
+        from collect(
+            Schedule(availableSeats >= 120)
+        )
+then
+    System.out.println("Available Schedules: "
+        + $schedules.size());
+
+    System.out.println($schedules);
+end
+rule "BRA002 - Collect Available Flights"
+when
+    $flights : ArrayList(size > 0)
+        from collect(
+            Flight(available == true)
+        )
+then
+    System.out.println("Available Flights: "
+        + $flights.size());
+
+    System.out.println($flights);
+end
+rule "BRA010 - Collect Flights By Route"
+when
+    $route : Route($rid : routeId)
+
+    $flights : java.util.List(size > 0)
+        from accumulate(
+            Flight(
+                $fid : flightId,
+                available == true
+            )
+            and exists Schedule(
+                routeId == $rid,
+                flightId == $fid
+            ),
+            collectList($fid)
+        )
+then
+    System.out.println(
+        "Route: " + $rid
+        + " Flight IDs: " + $flights
+    );
+end
+rule "BRA003 - Total Available Seats"
+when
+    $total : Number()
+        from accumulate(
+            Schedule($seats : availableSeats),
+            sum($seats)
+        )
+then
+    System.out.println(
+        "Total Available Seats: " + $total
+    );
+end
+rule "BRA004 - Average Base Fare"
+when
+    $average : Number()
+        from accumulate(
+            FlightCost($fare : baseFare),
+            average($fare)
+        )
+then
+    System.out.println(
+        "Average Base Fare: " + $average
+    );
+end
+rule "BRA005 - Minimum Base Fare"
+when
+    $minimum : Number()
+        from accumulate(
+            FlightCost($fare : baseFare),
+            min($fare)
+        )
+then
+    System.out.println(
+        "Minimum Base Fare: " + $minimum
+    );
+end
+rule "BRA006 - Maximum Base Fare"
+when
+    $maximum : Number()
+        from accumulate(
+            FlightCost($fare : baseFare),
+            max($fare)
+        )
+then
+    System.out.println(
+        "Maximum Base Fare: " + $maximum
+    );
+end
+rule "BRA007 - Count Available Flights"
+when
+    $count : Number()
+        from accumulate(
+            Flight(available == true),
+            count(1)
+        )
+then
+    System.out.println(
+        "Available Flight Count: " + $count
+    );
+end
+rule "Flight Fare Analytics"
+when
+    accumulate(
+        FlightCost($fare : baseFare);
+        $total : sum($fare),
+        $average : average($fare),
+        $minimum : min($fare),
+        $maximum : max($fare),
+        $count : count($fare)
+    )
+then
+    System.out.println("Total: " + $total);
+    System.out.println("Average: " + $average);
+    System.out.println("Minimum: " + $minimum);
+    System.out.println("Maximum: " + $maximum);
+    System.out.println("Count: " + $count);
+end
+rule "BRA008 - Extract Business Class"
+when
+    $flight : Flight(
+        $fid : flightId,
+        $classes : flightClasses
+    )
+
+    $class : String(this == "Business")
+        from $classes
+then
+    System.out.println(
+        $fid + " supports " + $class
+    );
+end
+rule "BRA009 - Extract All Flight Classes"
+when
+    $flight : Flight(
+        $fid : flightId,
+        $classes : flightClasses
+    )
+
+    $class : String() from $classes
+then
+    System.out.println(
+        "Flight: " + $fid
+        + " Class: " + $class
+    );
+end
