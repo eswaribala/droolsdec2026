@@ -17,7 +17,7 @@ import java.time.LocalDate;
 @Builder
 public class Customer {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+   // @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "customer_id")
     private long customerId;
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)

@@ -1,5 +1,6 @@
 package com.qualizeal.southwestruleunitapp.controllers;
 
+import com.qualizeal.southwestruleunitapp.mappers.CustomerMapper;
 import com.qualizeal.southwestruleunitapp.services.CustomerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.MediaTypes;
@@ -15,6 +16,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 @RequiredArgsConstructor
 public class CustomerController {
     private final CustomerService customerService;
+    private final CustomerMapper customerMapper;
     @GetMapping(
             value = "/v1.0",
             produces = MediaTypes.HAL_FORMS_JSON_VALUE
@@ -40,11 +42,7 @@ public class CustomerController {
     //create customer
     public ResponseEntity<?> createCustomer(@RequestBody Customer customer) {
         try {
-            com.qualizeal.southwestruleunitapp.entities.Customer customerEntity=  com.qualizeal.southwestruleunitapp.entities.Customer.builder()
-
-                    .dob(customer.getDob())
-                    .status(customer.getStatus())
-                    .build();
+            com.qualizeal.southwestruleunitapp.entities.Customer customerEntity = customerMapper.toEntity(customer);
             com.qualizeal.southwestruleunitapp.entities.Customer savedCustomer= customerService.saveCustomer(customerEntity);
             return ResponseEntity.ok(savedCustomer);
         } catch (IllegalArgumentException e) {
