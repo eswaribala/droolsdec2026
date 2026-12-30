@@ -12,4 +12,5 @@ public final class AgeCalculator {
         if (dob == null || dob.isAfter(asOf)) return -1;
         return Period.between(dob, asOf).getYears();
     }
+
 }

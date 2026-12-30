@@ -1,0 +1,39 @@
+package com.qualizeal.southwestruleunitapp.ruleunits;
+unit CustomerRuleUnit
+
+
+import function com.qualizeal.southwestruleunitapp.utility.AgeCalculator.ageCalculator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import java.time.LocalDate
+import com.qualizeal.southwestruleunitapp.utility.AgeCalculator;
+
+function Logger getLogger() {
+    return LoggerFactory.getLogger("CustomerRuleUnit");
+}
+
+function boolean checkAge(LocalDate dob) {
+    int age = AgeCalculator.ageCalculator(dob);
+    if (age < 18) {
+        return false;
+    } else return age<=90;
+}
+
+rule "BR001 -Customer Age Less than 18"
+    when
+        $customer : /customers[dob!=null, checkAge(dob) == false,status!="ELIGIBLE"]
+    then
+       modify ($customer) {
+            setStatus("INELIGIBLE")
+        }
+
+end
+rule "BR002 -Customer Age Above 18 and Less than 90"
+    when
+        $customer : /customers[dob!=null, checkAge(dob) == true,status!="INELIGIBLE"]
+    then
+       modify ($customer) {
+            setStatus("ELIGIBLE")
+        }
+
+end
