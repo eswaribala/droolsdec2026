@@ -1,7 +1,7 @@
 package com.qualizeal.southwestruleunitapp.services;
 
-import com.qualizeal.southwestruleunitapp.models.BookingEvent;
 import com.qualizeal.southwestruleunitapp.ruleunits.BookingEventRuleUnit;
+import com.qualizeal.southwestruleunitapp.models.BookingEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.drools.ruleunits.api.RuleUnitInstance;
 import org.drools.ruleunits.api.RuleUnitProvider;

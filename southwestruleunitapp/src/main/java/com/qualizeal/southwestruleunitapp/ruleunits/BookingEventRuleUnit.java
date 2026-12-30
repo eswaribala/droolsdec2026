@@ -7,9 +7,6 @@ import org.drools.ruleunits.api.RuleUnitData;
 
 public class BookingEventRuleUnit implements RuleUnitData {
 
-    private DataStream<BookingEvent> bookingEvents= DataSource.createStream();
-
-    public DataStream<BookingEvent> getBookingEvents() {
-        return bookingEvents;
-    }
+    private final DataStream<BookingEvent> bookingEvents = DataSource.createStream();
+    public DataStream<BookingEvent> getBookingEvents() { return bookingEvents; }
 }

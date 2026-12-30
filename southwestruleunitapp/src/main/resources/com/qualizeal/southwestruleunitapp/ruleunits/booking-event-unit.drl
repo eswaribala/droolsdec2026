@@ -2,8 +2,8 @@ package com.qualizeal.southwestruleunitapp.ruleunits;
 
 unit BookingEventRuleUnit;
 
-import org.slf4j.LoggerFactory
-import org.slf4j.Logger
+import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
 function Logger getLogger() {
     return LoggerFactory.getLogger("BookingEventRuleUnit");
 }
@@ -52,6 +52,6 @@ rule "BE004 - Invalid Booking Event"
     then
         getLogger().info(
             "Booking Event with ID {} is an invalid booking event.",
-            $bookingEvent.getBookingEventId()
+            $bookingEvent.getBookingId()
         );
 end
