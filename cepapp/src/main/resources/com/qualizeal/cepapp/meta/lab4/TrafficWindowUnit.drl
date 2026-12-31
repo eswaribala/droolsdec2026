@@ -1,0 +1,25 @@
+package com.qualizeal.cepapp.meta.lab4;
+unit TrafficWindowUnit;
+
+import com.qualizeal.cepapp.models.BookingEvent;
+
+declare BookingEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(10m)
+end
+
+rule "CEP006 - Booking traffic within 60 seconds"
+when
+    // Native window against the Rule Unit data-source entry point (Drools 10.1).
+    $n : Number(intValue >= 3) from accumulate(
+        BookingEvent() over window:time(60s) from entry-point "bookingEvents",
+        count(1)
+    )
+then
+    alerts.add("TRAFFIC count=" + $n.intValue());
+end
+
+query FindBookings
+    $event : /bookingEvents
+end

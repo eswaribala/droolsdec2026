@@ -1,0 +1,54 @@
+package com.qualizeal.cepapp.meta.lab8;
+unit BookingCepUnit;
+
+import com.qualizeal.cepapp.models.BookingEvent;
+import com.qualizeal.cepapp.models.PaymentEvent;
+
+declare BookingEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(10m)
+end
+
+declare PaymentEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(10m)
+end
+
+rule "CEP005 - Timely payment"
+when
+    $b : /bookingEvents[$id : bookingId, $amt : bookingAmount]
+    $p : /paymentEvents[bookingId == $id, amount == $amt,
+                      this after[0s, 5m] $b]
+then
+    alerts.add("PAID " + $b.getBookingId());
+end
+
+rule "CEP006 - Booking traffic within 60 seconds"
+when
+    // Native window against the Rule Unit data-source entry point (Drools 10.1).
+    $n : Number(intValue >= 3) from accumulate(
+        BookingEvent() over window:time(60s) from entry-point "bookingEvents",
+        count(1)
+    )
+then
+    alerts.add("TRAFFIC count=" + $n.intValue());
+end
+
+rule "CEP009 - Payment timeout"
+when
+    $b : /bookingEvents[$id : bookingId, $amt : bookingAmount]
+    not /paymentEvents[bookingId == $id, amount == $amt,
+                     this after[0s, 5m] $b]
+then
+    alerts.add("TIMEOUT " + $b.getBookingId());
+end
+
+query FindBookings
+    $event : /bookingEvents
+end
+
+query FindPayments
+    $event : /paymentEvents
+end

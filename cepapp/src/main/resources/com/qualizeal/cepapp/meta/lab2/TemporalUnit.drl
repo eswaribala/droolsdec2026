@@ -1,0 +1,46 @@
+package com.qualizeal.cepapp.meta.lab2;
+unit TemporalUnit;
+
+import com.qualizeal.cepapp.models.BookingEvent;
+import com.qualizeal.cepapp.models.OperationEvent;
+
+declare BookingEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(10m)
+end
+
+declare OperationEvent
+    @role(event)
+    @timestamp(timestamp)
+    @duration(duration)
+    @expires(10m)
+end
+
+rule "CEP003 - Repeated booking"
+when
+    $first : /bookingEvents[$cid : customerId]
+    $second : /bookingEvents[customerId == $cid,
+                            this after[1s, 30s] $first]
+then
+    alerts.add("REPEAT " + $first.getBookingId()
+        + " -> " + $second.getBookingId());
+end
+
+rule "CEP004 - Service during flight"
+when
+    $flight : /operationEvents[kind == "FLIGHT"]
+    $meal : /operationEvents[kind == "MEAL",
+                           this during $flight]
+then
+    alerts.add("DURING " + $meal.getOperationId()
+        + " inside " + $flight.getOperationId());
+end
+
+query FindBookings
+    $event : /bookingEvents
+end
+
+query FindOperations
+    $event : /operationEvents
+end

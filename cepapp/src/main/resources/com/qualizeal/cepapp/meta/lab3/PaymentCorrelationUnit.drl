@@ -1,0 +1,38 @@
+package com.qualizeal.cepapp.meta.lab3;
+unit PaymentCorrelationUnit;
+
+import com.qualizeal.cepapp.models.BookingEvent;
+import com.qualizeal.cepapp.models.PaymentEvent;
+
+declare BookingEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(10m)
+end
+
+declare PaymentEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(10m)
+end
+
+rule "CEP005 - Timely payment"
+when
+    $b : /bookingEvents[$id : bookingId, $amt : bookingAmount]
+    $p : /paymentEvents[bookingId == $id, amount == $amt,
+                      this after[0s, 5m] $b]
+then
+    alerts.add("PAID " + $b.getBookingId());
+end
+
+query FindBookings
+    $event : /bookingEvents
+end
+
+query FindPayments
+    $event : /paymentEvents
+end
+
+query FindUnusedBookings
+    $event : /unusedBookings
+end

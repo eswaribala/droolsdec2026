@@ -1,0 +1,21 @@
+package com.qualizeal.cepapp.meta.lab6;
+unit HeartbeatExpiryUnit;
+
+import com.qualizeal.cepapp.models.HeartbeatEvent;
+
+declare HeartbeatEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(30s)
+end
+
+rule "CEP008 - Heartbeat received"
+when
+    $h : /heartbeatEvents
+then
+    alerts.add("HEARTBEAT " + $h.getSource());
+end
+
+query FindHeartbeats
+    $event : /heartbeatEvents
+end

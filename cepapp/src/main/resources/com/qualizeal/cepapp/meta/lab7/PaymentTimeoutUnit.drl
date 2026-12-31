@@ -1,0 +1,34 @@
+package com.qualizeal.cepapp.meta.lab7;
+unit PaymentTimeoutUnit;
+
+import com.qualizeal.cepapp.models.BookingEvent;
+import com.qualizeal.cepapp.models.PaymentEvent;
+
+declare BookingEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(10m)
+end
+
+declare PaymentEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(10m)
+end
+
+rule "CEP009 - Payment timeout"
+when
+    $b : /bookingEvents[$id : bookingId, $amt : bookingAmount]
+    not /paymentEvents[bookingId == $id, amount == $amt,
+                     this after[0s, 5m] $b]
+then
+    alerts.add("TIMEOUT " + $b.getBookingId());
+end
+
+query FindBookings
+    $event : /bookingEvents
+end
+
+query FindPayments
+    $event : /paymentEvents
+end

@@ -1,0 +1,25 @@
+package com.qualizeal.cepapp.meta.lab5;
+unit LastFiveUnit;
+
+import com.qualizeal.cepapp.models.BookingEvent;
+
+declare BookingEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(10m)
+end
+
+rule "CEP007 - Last five booking values"
+when
+    // Native window against the Rule Unit data-source entry point (Drools 10.1).
+    $total : Number() from accumulate(
+        BookingEvent($amount : bookingAmount) over window:length(5) from entry-point "bookingEvents",
+        sum($amount)
+    )
+then
+    alerts.add("LAST5 total=" + $total.longValue());
+end
+
+query FindBookings
+    $event : /bookingEvents
+end
