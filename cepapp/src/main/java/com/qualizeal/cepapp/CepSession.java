@@ -19,7 +19,7 @@ public final class CepSession implements AutoCloseable {
 
     private final List<String> alerts = new ArrayList<>();
 
-    public int CapSessionCall(String name,List<BookingEvent> bookingEvents) {
+    public int CepSessionCall(String name,List<BookingEvent> bookingEvents) {
 
        //step 1 call Rule unit
         CEPRuleUnit cepRuleUnit = new CEPRuleUnit();

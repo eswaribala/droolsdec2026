@@ -1,8 +1,7 @@
 package com.qualizeal.cepapp.meta
+unit CEPRuleUnit;
 import com.qualizeal.cepapp.models.BookingEvent
-import com.qualizeal.cepapp.models.PaymentEvent
-import com.qualizeal.cepapp.models.OperationEvent
-import com.qualizeal.cepapp.models.HeartbeatEvent
+
 
 declare BookingEvent
     @role(event)
@@ -10,21 +9,4 @@ declare BookingEvent
     @expires(10m)
 end
 
-declare PaymentEvent
-    @role(event)
-    @timestamp(timestamp)
-    @expires(10m)
-end
 
-declare OperationEvent
-    @role(event)
-    @timestamp(timestamp)
-    //@duration(duration)
-    @expires(10m)
-end
-
-declare HeartbeatEvent
-    @role(event)
-    @timestamp(timestamp)
-    @expires(30s)
-end
