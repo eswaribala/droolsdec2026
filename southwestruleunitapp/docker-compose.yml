@@ -1,0 +1,84 @@
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: southwestruleunit-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: southwestdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d southwestdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - qualizeal-network
+
+  southwestruleunit:
+    build:
+      context: src/main/java/com/qualizeal/southwestruleunitapp/ruleunits
+      dockerfile: Dockerfile
+
+    image: southwestruleunit:1.0
+    container_name: southwestruleunit-app
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/southwestdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      CAMUNDA_BPM_DATABASE_SCHEMA_UPDATE: "true"
+      CAMUNDA_BPM_JOB_EXECUTION_ENABLED: "true"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - qualizeal-network
+
+#  # NEW - Keycloak OAuth2 Server
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    container_name: qualizeal-keycloak
+    restart: unless-stopped
+
+    command: start-dev
+
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://localhost:8180
+
+    ports:
+      - "127.0.0.1:8180:8080"
+
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+
+    networks:
+      - qualizeal-network
+
+volumes:
+  postgres_data:
+  keycloak_data:
+
+networks:
+  qualizeal-network:
+    external: true
