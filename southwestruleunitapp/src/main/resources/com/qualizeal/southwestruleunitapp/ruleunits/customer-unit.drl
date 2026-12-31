@@ -1,3 +1,4 @@
+/*
 package com.qualizeal.southwestruleunitapp.ruleunits;
 
 unit CustomerRuleUnit;
@@ -53,3 +54,4 @@ rule "BR002 - Customer Age Between 18 and 90"
             $customer.getCustomerId()
         );
 end
+*/
