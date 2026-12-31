@@ -6,12 +6,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.hateoas.config.EnableHypermediaSupport;
 import org.springframework.hateoas.mediatype.hal.forms.HalFormsConfiguration;
 import org.springframework.hateoas.mediatype.hal.forms.HalFormsOptions;
-import org.springframework.hateoas.mediatype.hal.forms.HalFormsPromptedValue;
 
 import java.util.List;
-
-import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
-
 
 @Configuration
 @EnableHypermediaSupport(type = {
@@ -25,31 +21,53 @@ public class HypermediaConfig {
 
         return new HalFormsConfiguration()
 
+                // AIRLINE - SINGLE SELECTION
+
                 .withOptions(
                         FlightRequest.class,
                         "airlineCode",
-                        metadata -> HalFormsOptions
-                                .inline(List.of("INDIGO", "SPICEJET", "AIRINDIA", "GOAIR", "VISTARA"))
+                        metadata -> HalFormsOptions.inline(
+                                        List.of(
+                                                "INDIGO",
+                                                "SPICEJET",
+                                                "AIRINDIA",
+                                                "GOAIR",
+                                                "VISTARA"
+                                        )
+                                )
                                 .withMinItems(1L)
                                 .withMaxItems(1L)
                 )
+
+                // AVAILABILITY - BOOLEAN SELECTION
+
                 .withOptions(
                         FlightRequest.class,
                         "available",
-                        metadata -> HalFormsOptions
-                                .inline(List.of("true", "false"))
+                        metadata -> HalFormsOptions.inline(
+                                        List.of(
+                                                "true",
+                                                "false"
+                                        )
+                                )
                                 .withMinItems(1L)
                                 .withMaxItems(1L)
-
                 )
+
+                // FLIGHT CLASSES - MULTIPLE SELECTION
+
                 .withOptions(
                         FlightRequest.class,
-                        "flightClass",
-                        metadata -> HalFormsOptions
-                                .inline(List.of("BUSINESS", "ECONOMY", "FIRST_CLASS"))
+                        "flightClasses",
+                        metadata -> HalFormsOptions.inline(
+                                        List.of(
+                                                "BUSINESS",
+                                                "ECONOMY",
+                                                "FIRST_CLASS"
+                                        )
+                                )
                                 .withMinItems(1L)
-                                .withMaxItems(1L)
+                                .withMaxItems(3L)
                 );
-
     }
 }
