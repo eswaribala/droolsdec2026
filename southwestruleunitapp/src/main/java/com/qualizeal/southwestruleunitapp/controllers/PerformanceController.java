@@ -27,7 +27,7 @@ public class PerformanceController {
 
             @RequestParam(defaultValue = "false")
             boolean listeners) {
-
+/*
         if (count < 1 || count > 100000) {
 
             throw new ResponseStatusException(
@@ -35,7 +35,7 @@ public class PerformanceController {
                     "Count must be between 1 and 100000"
             );
         }
-
+*/
         PerformanceResult result =
                 performanceTestService
                         .executePerformanceTest(

@@ -23,12 +23,12 @@ public class PerformanceTestService {
     public PerformanceResult executePerformanceTest(
             int count,
             boolean enableListeners) {
-
+     /*
         if (count < 1 || count > 100000) {
             throw new IllegalArgumentException(
                     "Count must be between 1 and 100000");
         }
-
+*/
         // Step 1: Generate customers
         List<Customer> customers =
                 CustomerDataGenerator.generateCustomers(count);
