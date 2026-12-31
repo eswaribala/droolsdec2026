@@ -15,17 +15,19 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 
 public final class CepSession implements AutoCloseable {
-    ;
+
 
     private final List<String> alerts = new ArrayList<>();
 
-    public int CapSessionCall(String name) {
+    public int CapSessionCall(String name,List<BookingEvent> bookingEvents) {
 
        //step 1 call Rule unit
         CEPRuleUnit cepRuleUnit = new CEPRuleUnit();
         try (RuleUnitInstance<CEPRuleUnit> instance =
                      RuleUnitProvider.get()
                              .createRuleUnitInstance(cepRuleUnit)) {
+
+            bookingEvents.forEach(cepRuleUnit.getBookingEvents()::add);
 
             // Step 6: Execute rules
             int fired = instance.fire();
@@ -47,6 +49,6 @@ public final class CepSession implements AutoCloseable {
 
     @Override
     public void close() throws Exception {
-        
+
     }
 }

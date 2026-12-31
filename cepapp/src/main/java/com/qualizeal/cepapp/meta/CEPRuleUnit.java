@@ -11,23 +11,23 @@ import org.drools.ruleunits.api.RuleUnitData;
 
 public class CEPRuleUnit implements RuleUnitData {
     private final DataSource<BookingEvent> bookingEvents = DataSource.createStream();
-    private final DataSource<PaymentEvent> paymentEvents = DataSource.createStream();
-    private final DataSource<OperationEvent> operationEvents = DataSource.createStream();
-    private final DataSource<HeartbeatEvent> heartbeatEvents = DataSource.createStream();
+    //private final DataSource<PaymentEvent> paymentEvents = DataSource.createStream();
+   // private final DataSource<OperationEvent> operationEvents = DataSource.createStream();
+  //  private final DataSource<HeartbeatEvent> heartbeatEvents = DataSource.createStream();
 
     public DataSource<BookingEvent> getBookingEvents() {
         return bookingEvents;
     }
 
-    public DataSource<PaymentEvent> getPaymentEvents() {
-        return paymentEvents;
-    }
+  //  public DataSource<PaymentEvent> getPaymentEvents() {
+    //    return paymentEvents;
+  //  }
 
-    public DataSource<OperationEvent> getOperationEvents() {
-        return operationEvents;
-    }
+   // public DataSource<OperationEvent> getOperationEvents() {
+   //     return operationEvents;
+  //  }
 
-    public DataSource<HeartbeatEvent> getHeartbeatEvents() {
-        return heartbeatEvents;
-    }
+    //public DataSource<HeartbeatEvent> getHeartbeatEvents() {
+    //    return heartbeatEvents;
+   // }
 }
