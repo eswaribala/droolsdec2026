@@ -13,6 +13,9 @@ public class CepappApplication  implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-                // Your code here
+        CepScenarios scenarios = new CepScenarios();
+        int n = Integer.parseInt(args[0]);
+        if (n < 1 || n > 8) throw new IllegalArgumentException("Use --lab=1..8, all, or interactive");
+        scenarios.run(n);        // Your code here
     }
 }
