@@ -1,6 +1,9 @@
 package com.qualizeal.southwestruleunitapp.services;
 
 import com.qualizeal.southwestruleunitapp.entities.Customer;
+import com.qualizeal.southwestruleunitapp.listeners.DecisionTraceListener;
+import com.qualizeal.southwestruleunitapp.listeners.DroolsAgendaListener;
+import com.qualizeal.southwestruleunitapp.listeners.DroolsFactListener;
 import com.qualizeal.southwestruleunitapp.mappers.CustomerMapper;
 import com.qualizeal.southwestruleunitapp.ruleunits.CustomerRuleUnit;
 
@@ -9,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import org.drools.ruleunits.api.RuleUnitInstance;
 import org.drools.ruleunits.api.RuleUnitProvider;
+import org.drools.ruleunits.api.conf.RuleConfig;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -36,6 +40,14 @@ public class CustomerRuleUnitService {
 
         // Step 3: Create Rule Unit
         CustomerRuleUnit unit = new CustomerRuleUnit();
+
+        //rule configuration
+        RuleConfig ruleConfig = RuleUnitProvider.get().newRuleConfig();
+
+        //add the listeners
+        ruleConfig.getAgendaEventListeners().add(new DroolsAgendaListener());
+        ruleConfig.getRuleRuntimeListeners().add(new DroolsFactListener());
+        ruleConfig.getAgendaEventListeners().add(new DecisionTraceListener());
 
         // Step 4: Populate Rule Unit DataStore
         customersList.forEach(unit.getCustomers()::add);
