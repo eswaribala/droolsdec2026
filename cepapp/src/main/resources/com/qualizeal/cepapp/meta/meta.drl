@@ -1,0 +1,30 @@
+package com.qualizeal.southwestapp.cep.meta
+import com.qualizeal.cepapp.models.BookingEvent
+import com.qualizeal.cepapp.models.PaymentEvent
+import com.qualizeal.cepapp.models.OperationEvent
+import com.qualizeal.cepapp.models.HeartbeatEvent
+
+declare BookingEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(10m)
+end
+
+declare PaymentEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(10m)
+end
+
+declare OperationEvent
+    @role(event)
+    @timestamp(timestamp)
+    @duration(duration)
+    @expires(10m)
+end
+
+declare HeartbeatEvent
+    @role(event)
+    @timestamp(timestamp)
+    @expires(30s)
+end
