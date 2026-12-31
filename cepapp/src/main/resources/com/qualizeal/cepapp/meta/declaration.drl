@@ -1,0 +1,18 @@
+package com.qualizeal.cepapp.declaration
+
+import com.qualizeal.cepapp.models.BookingEvent;
+global java.util.List alerts;
+
+rule "CEP001 - Group booking"
+when
+    $b : BookingEvent(seats > 5)
+then
+    alerts.add("GROUP " + $b.getBookingId());
+end
+
+rule "CEP002 - High-value booking"
+when
+    $b : BookingEvent(bookingAmount > 50000)
+then
+    alerts.add("HIGH_VALUE " + $b.getBookingId());
+end

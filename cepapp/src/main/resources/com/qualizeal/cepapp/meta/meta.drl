@@ -1,4 +1,4 @@
-package com.qualizeal.southwestapp.cep.meta
+package com.qualizeal.cepapp.meta
 import com.qualizeal.cepapp.models.BookingEvent
 import com.qualizeal.cepapp.models.PaymentEvent
 import com.qualizeal.cepapp.models.OperationEvent
@@ -19,7 +19,7 @@ end
 declare OperationEvent
     @role(event)
     @timestamp(timestamp)
-    @duration(duration)
+    //@duration(duration)
     @expires(10m)
 end
 
