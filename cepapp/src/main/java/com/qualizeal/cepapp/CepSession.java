@@ -27,7 +27,7 @@ public final class CepSession implements AutoCloseable {
                      RuleUnitProvider.get()
                              .createRuleUnitInstance(cepRuleUnit)) {
 
-            bookingEvents.forEach(cepRuleUnit.getBookingEvents()::add);
+            bookingEvents.forEach(cepRuleUnit.getBookingEvents()::append);
 
             // Step 6: Execute rules
             int fired = instance.fire();

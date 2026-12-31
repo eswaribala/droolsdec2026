@@ -6,16 +6,17 @@ import com.qualizeal.cepapp.models.OperationEvent;
 import com.qualizeal.cepapp.models.PaymentEvent;
 import lombok.Data;
 import org.drools.ruleunits.api.DataSource;
+import org.drools.ruleunits.api.DataStream;
 import org.drools.ruleunits.api.RuleUnitData;
 
 
 public class CEPRuleUnit implements RuleUnitData {
-    private final DataSource<BookingEvent> bookingEvents = DataSource.createStream();
+    private final DataStream<BookingEvent> bookingEvents = DataSource.createStream();
     //private final DataSource<PaymentEvent> paymentEvents = DataSource.createStream();
    // private final DataSource<OperationEvent> operationEvents = DataSource.createStream();
   //  private final DataSource<HeartbeatEvent> heartbeatEvents = DataSource.createStream();
 
-    public DataSource<BookingEvent> getBookingEvents() {
+    public DataStream<BookingEvent> getBookingEvents() {
         return bookingEvents;
     }
 
