@@ -28,8 +28,8 @@ services:
 
   southwestruleunit:
     build:
-      context: src/main/java/com/qualizeal/southwestruleunitapp/ruleunits
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: dockerfile
 
     image: southwestruleunit:1.0
     container_name: southwestruleunit-app
