@@ -61,20 +61,21 @@ public class ApiSecurityConfig {
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/order/start")
-                        .hasRole("ORDER_EXECUTIVE")
+                        .hasRole("Drools_Developer")
 
                         // View Orders
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/order/**")
+                                "/customers/v1.0/**")
                         .hasAnyRole(
-                                "ORDER_EXECUTIVE",
-                                "ORDER_MANAGER",
+                                "Drools_Developer",
+                                "Drools_Manager",
+                                "PAYMENT_OFFICER",
                                 "SUPPORT_ENGINEER",
                                 "AUDITOR")
 
                         // Payment Operations
-                        .requestMatchers("/api/payments/**")
+                        .requestMatchers("/customers/v1.0/**")
                         .hasRole("PAYMENT_OFFICER")
 
                         // Deny all other API requests
@@ -99,7 +100,11 @@ public class ApiSecurityConfig {
                 .securityMatcher(
                         "/camunda",
                         "/camunda/**",
-                        "/forms/**"
+                        "/forms/**",
+                        "/explorer",
+                        "/webjars/hal-explorer/2.3.0/index.html"
+
+
                 )
 
                 .authorizeHttpRequests(auth ->
@@ -123,7 +128,9 @@ public class ApiSecurityConfig {
                         "/swagger-ui.html",
                         "/swagger-ui/**",
                         "/v3/api-docs",
-                        "/v3/api-docs/**"
+                        "/v3/api-docs/**",
+                        "/explorer",
+                        "/webjars/hal-explorer/2.3.0/index.html"
                 )
 
                 .authorizeHttpRequests(auth ->
