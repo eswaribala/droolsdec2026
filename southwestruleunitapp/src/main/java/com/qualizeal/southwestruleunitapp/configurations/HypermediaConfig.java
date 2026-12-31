@@ -27,34 +27,26 @@ public class HypermediaConfig {
 
                 .withOptions(
                         FlightRequest.class,
-                        "flightClasses",
+                        "airlineCode",
                         metadata -> HalFormsOptions
-                                .inline(List.of("Economy", "Business"))
+                                .inline(List.of("INDIGO", "SPICEJET", "AIRINDIA", "GOAIR", "VISTARA"))
                                 .withMinItems(1L)
-                                .withMaxItems(2L)
+                                .withMaxItems(1L)
                 )
                 .withOptions(
                         FlightRequest.class,
                         "available",
-                        metadata -> HalFormsOptions.inline(
-                                        HalFormsPromptedValue.of("Available", true),
-                                        HalFormsPromptedValue.of("Not Available", false)
-                                )
-                                .withPromptField("prompt")
-                                .withValueField("value")
+                        metadata -> HalFormsOptions
+                                .inline(List.of("true", "false"))
                                 .withMinItems(1L)
                                 .withMaxItems(1L)
 
                 )
                 .withOptions(
                         FlightRequest.class,
-                        "airlineCode",
-                        metadata -> HalFormsOptions.remote(
-                                        linkTo(FlightOptionsController.class)
-                                                .slash("airlines")
-                                                .toUri()
-                                                .toString()
-                                )
+                        "flightClass",
+                        metadata -> HalFormsOptions
+                                .inline(List.of("BUSINESS", "ECONOMY", "FIRST_CLASS"))
                                 .withMinItems(1L)
                                 .withMaxItems(1L)
                 );

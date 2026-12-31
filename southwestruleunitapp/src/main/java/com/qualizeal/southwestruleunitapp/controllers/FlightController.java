@@ -3,6 +3,7 @@ package com.qualizeal.southwestruleunitapp.controllers;
 import com.qualizeal.southwestruleunitapp.dtos.FlightRequest;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.hateoas.RepresentationModel;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -38,6 +39,7 @@ public class FlightController {
             produces = "application/json"
     )
     public ResponseEntity<?> addFlight(@RequestBody FlightRequest flightRequest) {
-        return ResponseEntity.ok().build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(flightRequest);
     }
 }
