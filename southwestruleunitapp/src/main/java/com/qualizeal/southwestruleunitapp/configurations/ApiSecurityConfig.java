@@ -20,7 +20,8 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableMethodSecurity
 public class ApiSecurityConfig {
 
-    // Convert Keycloak roles into Spring Security roles
+    // Convert Keycloak roles into Spring Security authorities
+
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter(
             JwtRoleConverter roleConverter) {
@@ -34,7 +35,8 @@ public class ApiSecurityConfig {
         return converter;
     }
 
-    // 1. OAuth2 Security for Business REST APIs
+    // 1. Business REST API Security
+
     @Bean
     @Order(1)
     public SecurityFilterChain apiSecurity(
@@ -43,7 +45,12 @@ public class ApiSecurityConfig {
             throws Exception {
 
         http
-                .securityMatcher("/api/**")
+                .securityMatcher(
+                        "/api/**",
+                        "/customers/**",
+                        "/customer-rule-unit/**",
+                        "/flights/**"
+                )
 
                 .csrf(csrf -> csrf.disable())
 
@@ -54,16 +61,28 @@ public class ApiSecurityConfig {
                 .authorizeHttpRequests(auth -> auth
 
                         // Security test endpoints
+
                         .requestMatchers("/api/security/**")
                         .authenticated()
 
+                        // Customer Rule Unit Evaluation
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/customer-rule-unit/v1.0/evaluate")
+                        .hasAnyRole(
+                                "Drools_Developer",
+                                "Drools_Manager")
+
                         // Start Order Process
+
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/order/start")
                         .hasRole("Drools_Developer")
 
-                        // View Orders
+                        // View Customers
+
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/customers/v1.0/**")
@@ -74,11 +93,13 @@ public class ApiSecurityConfig {
                                 "SUPPORT_ENGINEER",
                                 "AUDITOR")
 
-                        // Payment Operations
-                        .requestMatchers("/customers/v1.0/**")
-                        .hasRole("PAYMENT_OFFICER")
+                        // Existing customer authorization
 
-                        // Deny all other API requests
+                        .requestMatchers("/customers/v1.0/**")
+                        .hasRole("Drools_Developer")
+
+                        // Deny unconfigured API endpoints
+
                         .anyRequest().denyAll()
                 )
 
@@ -90,7 +111,8 @@ public class ApiSecurityConfig {
         return http.build();
     }
 
-    // 2. Camunda Web Application Security
+    // 2. Camunda and HAL Explorer Security
+
     @Bean
     @Order(2)
     public SecurityFilterChain camundaSecurity(
@@ -102,9 +124,7 @@ public class ApiSecurityConfig {
                         "/camunda/**",
                         "/forms/**",
                         "/explorer",
-                        "/webjars/hal-explorer/2.3.0/index.html"
-
-
+                        "/webjars/hal-explorer/**"
                 )
 
                 .authorizeHttpRequests(auth ->
@@ -118,6 +138,7 @@ public class ApiSecurityConfig {
     }
 
     // 3. Swagger and OpenAPI Security
+
     @Bean
     @Order(3)
     public SecurityFilterChain swaggerSecurity(
@@ -128,9 +149,7 @@ public class ApiSecurityConfig {
                         "/swagger-ui.html",
                         "/swagger-ui/**",
                         "/v3/api-docs",
-                        "/v3/api-docs/**",
-                        "/explorer",
-                        "/webjars/hal-explorer/2.3.0/index.html"
+                        "/v3/api-docs/**"
                 )
 
                 .authorizeHttpRequests(auth ->
@@ -139,7 +158,8 @@ public class ApiSecurityConfig {
         return http.build();
     }
 
-    // 4. Default Security - Deny Unknown Endpoints
+    // 4. Default Security
+
     @Bean
     @Order(4)
     public SecurityFilterChain defaultSecurity(

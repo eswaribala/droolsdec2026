@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.hateoas.RepresentationModel;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import com.qualizeal.southwestruleunitapp.models.Customer;
 
@@ -39,6 +40,7 @@ public class CustomerController {
         return model;
     }
     @PostMapping("/v1.0")
+    @PreAuthorize("hasRole('Drools_Developer')")
     //create customer
     public ResponseEntity<?> createCustomer(@RequestBody Customer customer) {
         try {

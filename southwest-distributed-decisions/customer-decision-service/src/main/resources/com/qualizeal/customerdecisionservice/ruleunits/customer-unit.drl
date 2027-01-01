@@ -1,0 +1,115 @@
+package com.qualizeal.customerdecisionservice.ruleunits;
+
+unit CustomerRuleUnit;
+
+import java.time.LocalDate;
+import java.time.Period;
+
+function int calculateAge(LocalDate dob) {
+    return Period.between(
+        dob, LocalDate.now()
+    ).getYears();
+}
+
+rule "BRC001 - Missing DOB"
+salience 100
+when
+    $c : /customers[
+        status == "PENDING",
+        dob == null
+    ]
+then
+    $c.getReasons().add("DOB is mandatory");
+
+    modify($c) {
+        setStatus("INELIGIBLE")
+    };
+end
+
+
+rule "BRC002 - Future DOB"
+salience 90
+when
+    $c : /customers[
+        status == "PENDING",
+        dob != null,
+        dob.isAfter(LocalDate.now())
+    ]
+then
+    $c.getReasons().add("Invalid future DOB");
+
+    modify($c) {
+        setStatus("INELIGIBLE")
+    };
+end
+
+
+rule "BRC003 - Calculate Age"
+salience 80
+when
+    $c : /customers[
+        status == "PENDING",
+        dob != null,
+        !dob.isAfter(LocalDate.now()),
+        age == null
+    ]
+then
+    modify($c) {
+        setAge(calculateAge($c.getDob()))
+    };
+end
+
+
+rule "BRC004 - Invalid Age"
+salience 70
+when
+    $c : /customers[
+        status == "PENDING",
+        age != null,
+        age < 18 || age > 90
+    ]
+then
+    $c.getReasons().add("Invalid customer age");
+
+    modify($c) {
+        setStatus("INELIGIBLE")
+    };
+end
+
+
+rule "BRC005 - KYC Not Verified"
+salience 60
+when
+    $c : /customers[
+        status == "PENDING",
+        age != null,
+        age >= 18,
+        age <= 90,
+        kycVerified == false
+    ]
+then
+    $c.getReasons().add("KYC not verified");
+
+    modify($c) {
+        setStatus("INELIGIBLE")
+    };
+end
+
+
+rule "BRC006 - Eligible Customer"
+salience 10
+when
+    $c : /customers[
+        status == "PENDING",
+        age != null,
+        age >= 18,
+        age <= 90,
+        kycVerified == true
+    ]
+then
+    $c.getReasons().add("Customer is eligible");
+
+    modify($c) {
+        setStatus("ELIGIBLE")
+    };
+end
